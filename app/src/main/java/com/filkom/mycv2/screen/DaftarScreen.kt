@@ -9,7 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun DaftarScreen(onSimpan: () -> Unit) {
+fun DaftarScreen(onSimpan: (String, String, String, String) -> Unit) {
     var nim by remember { mutableStateOf("") }
     var nama by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -67,7 +67,10 @@ fun DaftarScreen(onSimpan: () -> Unit) {
             modifier = Modifier
                 .padding(top = 20.dp)
                 .align(Alignment.CenterHorizontally),
-            onClick = { onSimpan() }
+            onClick = {
+                // Kirim data ke ViewModel melalui callback
+                onSimpan(nim, nama, email, alamat)
+            }
         ) {
             Text("SIMPAN")
         }
@@ -77,5 +80,5 @@ fun DaftarScreen(onSimpan: () -> Unit) {
 @Preview(showBackground = true)
 @Composable
 fun DaftarPreview() {
-    DaftarScreen(onSimpan = {})
+    DaftarScreen { _, _, _, _ -> }
 }
